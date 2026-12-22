@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="104">
+    <author>SCG Modding</author>
+    <version>1.11.2.0</version>
+
+    <title>
+        <en>Non-Stop Farming</en>
+    </title>
+
+    <description>
+        <en>Do you ever get irritated when baling because you have to stop and wait for the bale to unload before you can continue farming? How about when you're harvesting cotton and have to wait for the harvester to unload the bale before you can continue? Well, this mod fixes that and so much more! It also allows you to seed directly after harvest (turn that on in the settings), and mow a field of planted grass, clover, or alfalfa without also mowing the deco grass around the edge.
+
+WHAT IT DOES
+- Round balers without a pre-chamber get one, so the pickup keeps running while the finished bale comes out. Works on base-game and modded balers.
+- Cotton harvesters without a buffer (Case Module Express) get one too.
+- Baler-wrapper combos get a key to turn wrapping on and off.
+- Any baler can unload a part-formed bale, if you turn that on in the settings.
+- The pre-chamber has its own bar on the HUD. Nothing changes on the machine's model.
+- Mowers get a key to mow the field only, leaving the meadow grass around the edge standing. Off until you press it, remembered per mower, and every mower on the tractor switches together. Shown while the mower is unfolded.
+- A setting turns every seeder into a direct seeder, so it sows straight into stubble. Seeders that are already direct seeders are not changed, and turning the setting off puts every seeder back to normal.
+- Beans and Alpacas bananas: with seasonal growth off, ripe bananas stay ripe until you pick them instead of withering, like coffee and grapes. On by default; turn it off in the settings.
+- A setting lets combines harvest in rain without losing half the yield. Machines already built to harvest in rain are not changed.
+- A setting shortens the time before a combine starts dropping straw: Game's own, or 0.5 to 4.5 seconds. It never makes a combine slower than its own time.
+
+KEYS (change them in the controls menu)
+- Left Shift + Z: turn bale wrapping on or off
+- O: unload the part-formed bale
+- Left Alt + M: limit a mower to fields, on or off
+
+SETTINGS
+ESC, Settings, General, section "Non-Stop Farming". If you use the ModSettingsHub mod, look under its ModHub tab instead. They are saved with your savegame. In multiplayer the host's settings apply to everyone, and every player needs the mod.
+
+Wrapper combos, part-formed bales, direct seeding and harvest in rain are off until you turn them on.
+
+GOOD TO KNOW
+Baler-wrapper combos still pause the pickup while a finished bale waits for the wrapper to finish the one before it. That is how it is meant to work, not a fault. It shows most with silage, and with a baler that has been made faster or wider. Slow down a little, or turn wrapping off.
+
+DO NOT USE WITH FS25_UnloadBalesEarly
+This mod does the same job, and the two together can stall the baler.
+
+Previously released as FS25_NonStopRoundBaler. Remove the old one first.</en>
+    </description>
+
+    <iconFilename>icon_NonStopFarming.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <l10n>
+        <text name="input_NSB_TOGGLE_WRAPPING">
+            <en>Toggle bale wrapping</en>
+        </text>
+        <text name="input_NSB_UNLOAD_PARTIAL">
+            <en>Unload part-formed bale</en>
+        </text>
+        <text name="input_NSF_MOWER_FIELD_ONLY">
+            <en>Limit to fields on/off (mower)</en>
+        </text>
+    </l10n>
+
+    <actions>
+        <action name="NSB_TOGGLE_WRAPPING" category="VEHICLE"/>
+        <action name="NSB_UNLOAD_PARTIAL" category="VEHICLE"/>
+        <action name="NSF_MOWER_FIELD_ONLY" category="VEHICLE"/>
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="NSB_TOGGLE_WRAPPING">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_z"/>
+        </actionBinding>
+        <actionBinding action="NSB_UNLOAD_PARTIAL">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_o"/>
+        </actionBinding>
+        <actionBinding action="NSF_MOWER_FIELD_ONLY">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_m"/>
+        </actionBinding>
+    </inputBinding>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/NonStopBaler.lua"/>
+        <!-- Must load AFTER NonStopBaler.lua: it calls into it. -->
+        <sourceFile filename="scripts/NonStopFarmingSettings.lua"/>
+        <sourceFile filename="scripts/NonStopCotton.lua"/>
+        <!-- After NonStopBaler.lua: it uses that file's Debug setting and on-screen message. -->
+        <sourceFile filename="scripts/NonStopMower.lua"/>
+        <!-- After NonStopBaler.lua: it uses that file's settings (directSeedingAll, Debug). -->
+        <sourceFile filename="scripts/NonStopSeeder.lua"/>
+        <!-- After NonStopBaler.lua: it uses that file's settings (bananasStayRipe, Debug). -->
+        <sourceFile filename="scripts/NonStopBanana.lua"/>
+        <!-- After NonStopBaler.lua: it uses that file's settings (harvestInRain, Debug). -->
+        <sourceFile filename="scripts/NonStopCombine.lua"/>
+    </extraSourceFiles>
+</modDesc>
