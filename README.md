@@ -83,7 +83,7 @@ Please add your `log.txt` from `Documents\My Games\FarmingSimulator2025`. Copy i
 
 ## Licence
 
-Not chosen yet. Until then all rights are reserved by SCG Modding.
+All rights reserved. You may play the mod, put the unchanged zip on your server and show it in videos and streams. Please don't upload it anywhere else, change and re-release it, or sell it: share a link to this page instead. The details are in [LICENSE](LICENSE).
 
 Non-Stop Farming is a fan-made mod. It is not made or supported by GIANTS Software.
 
