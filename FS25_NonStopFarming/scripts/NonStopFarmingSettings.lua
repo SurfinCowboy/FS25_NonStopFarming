@@ -79,48 +79,50 @@ local function buildCapacityChoices()
     return choices
 end
 
+-- title and tooltip are keys in translations/translation_<language>.xml; finishRow looks
+-- them up. A new option needs both keys in EVERY language file.
 local BOOLEAN_OPTIONS = {
     {
         id      = "nsb_wrapper",
         key     = "applyToWrapperBalers",
-        title   = "Include baler-wrapper combos",
-        tooltip = "Fit a pre-chamber to wrapper combos too. The pickup still pauses while a finished bale waits for the wrapper.",
+        title   = "NSF_setWrapper",
+        tooltip = "NSF_setWrapperTip",
     },
     {
         id      = "nsb_fillMain",
         key     = "fillMainUnitAfterOverload",
-        title   = "Feed chamber directly when clear",
-        tooltip = "Once the pre-chamber has emptied, send crop straight to the bale chamber. Smoother, slightly less realistic.",
+        title   = "NSF_setFillMain",
+        tooltip = "NSF_setFillMainTip",
     },
     {
         id      = "nsb_early",
         key     = "earlyUnload",
-        title   = "Unload part-formed bales",
-        tooltip = "Let any baler eject a bale before it is full, not just the few whose XML allows it. Stands down automatically whenever a finished bale is waiting, so wrapper handoffs are untouched.",
+        title   = "NSF_setEarly",
+        tooltip = "NSF_setEarlyTip",
     },
     {
         id      = "nsf_directSeed",
         key     = "directSeedingAll",
-        title   = "Direct seeding on all seeders",
-        tooltip = "Every seeder sows straight into stubble, like a direct seeder. Seeders that are already direct seeders are not changed. Off puts every seeder back to normal.",
+        title   = "NSF_setDirectSeed",
+        tooltip = "NSF_setDirectSeedTip",
     },
     {
         id      = "nsf_banana",
         key     = "bananasStayRipe",
-        title   = "Bananas stay ripe (seasons off)",
-        tooltip = "With seasonal growth off, ripe bananas wait to be picked instead of withering, like coffee and grapes. Needs the Beans and Alpacas DLC. No effect with seasonal growth on.",
+        title   = "NSF_setBanana",
+        tooltip = "NSF_setBananaTip",
     },
     {
         id      = "nsf_rain",
         key     = "harvestInRain",
-        title   = "Harvest in rain",
-        tooltip = "Combines harvest in rain without losing half the yield, and the rain warning goes away. Machines already built to harvest in rain are not changed. Off puts every combine back to normal.",
+        title   = "NSF_setRain",
+        tooltip = "NSF_setRainTip",
     },
     {
         id      = "nsb_debug",
         key     = "debugLogging",
-        title   = "Debug",
-        tooltip = "Log routine activity for troubleshooting. Warnings and errors always appear regardless.",
+        title   = "NSF_setDebug",
+        tooltip = "NSF_setDebugTip",
     },
     -- No "Show pre-chamber on HUD" row. The HUD merges fill bars by crop
     -- (ControlBarDisplay.lua:624-627), so the option could never do anything except
@@ -134,14 +136,14 @@ local STRAW_OPTION = {
     id      = "nsf_strawDelay",
     key     = "strawDropDelay",
     afterId = "nsf_rain",
-    title   = "Straw drop delay",
-    tooltip = "How soon after cutting the combine starts dropping straw. Game's own keeps each combine's own time (3 to 5 s on base-game combines); the other choices only make it faster, never slower. A change waits until the combine has dropped the straw it is carrying.",
+    title   = "NSF_setStraw",
+    tooltip = "NSF_setStrawTip",
 }
 
 --- "Game's own" (-1), then 0.5 s to 4.5 s in steps of 0.5 s: 10 entries. The numbers come
 -- from NonStopBaler.lua, which also checks values read from the file and the network.
 local function buildStrawChoices()
-    local choices = { { value = -1, label = "Game's own" } }
+    local choices = { { value = -1, label = g_i18n:getText("NSF_strawOwn") } }
     local from = NonStopBaler.STRAW_DROP_DELAY_MIN or 0.5
     local to = NonStopBaler.STRAW_DROP_DELAY_MAX or 4.5
     local step = NonStopBaler.STRAW_DROP_DELAY_STEP or 0.5
@@ -245,10 +247,10 @@ local function finishRow(settingsPage, settingsLayout, box, control, option, cal
     -- elements[1] of the control is its tooltip; elements[2] of the box is the
     -- row title. Both come from the row that was cloned.
     if control.elements[1] ~= nil then
-        tryCall(control.elements[1], "setText", option.tooltip)
+        tryCall(control.elements[1], "setText", g_i18n:getText(option.tooltip))
     end
     if box.elements[2] ~= nil then
-        tryCall(box.elements[2], "setText", option.title)
+        tryCall(box.elements[2], "setText", g_i18n:getText(option.title))
     end
 
     updateFocusIds(box)
@@ -477,7 +479,7 @@ local function install()
         return false
     end
 
-    addSectionHeader(settingsPage, settingsLayout, "Non-Stop Farming")
+    addSectionHeader(settingsPage, settingsLayout, g_i18n:getText("NSF_setHeader"))
 
     for _, option in ipairs(BOOLEAN_OPTIONS) do
         NonStopBalerSettings.CONTROLS[option.id] = addBooleanOption(settingsPage, settingsLayout, option)

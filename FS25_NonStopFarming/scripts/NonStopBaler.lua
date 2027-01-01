@@ -33,6 +33,16 @@ NonStopBaler = {}
 NonStopBaler.MOD_NAME = g_currentModName
 NonStopBaler.MOD_DIR = g_currentModDirectory
 
+-- The settings file in the savegame folder. Renamed together with the zip on 2026-12-31: a
+-- save that only has the old file is still read (getSettingsReadPath), and its next save
+-- writes the new one.
+NonStopBaler.FILE_NAME = "FS25_SCG_NonStopFarming.xml"
+NonStopBaler.OLD_FILE_NAME = "FS25_NonStopFarming.xml"
+
+-- The zip names this mod had before. Switched on next to this one, both would hook the same
+-- machines (see warnAboutOldCopy).
+NonStopBaler.OLD_MOD_NAMES = { "FS25_NonStopFarming", "FS25_NonStopRoundBaler" }
+
 -- Buffer capacity as a fraction of the bale chamber's own capacity. 1.0 means the
 -- buffer can hold a full bale's worth before it starts draining into the main chamber;
 -- 0.7 means shorter, more frequent fill-buffer/drain-to-main cycles. Matches
@@ -329,7 +339,24 @@ function NonStopBaler.getSettingsPath()
         return nil
     end
 
-    return directory .. "/FS25_NonStopFarming.xml"
+    return directory .. "/" .. NonStopBaler.FILE_NAME
+end
+
+--- The file to READ: the new name, or the old one in a save the renamed mod has not saved
+-- yet. Once the new file exists the old one is never read again. Second result: true when it
+-- is the old file.
+function NonStopBaler.getSettingsReadPath()
+    local path = NonStopBaler.getSettingsPath()
+    if path == nil or fileExists(path) then
+        return path, false
+    end
+
+    local oldPath = g_currentMission.missionInfo.savegameDirectory .. "/" .. NonStopBaler.OLD_FILE_NAME
+    if fileExists(oldPath) then
+        return oldPath, true
+    end
+
+    return path, false
 end
 
 -- The straw drop delay choices, in seconds, after -1 (each combine's own time). The settings
@@ -378,11 +405,11 @@ function NonStopBaler.loadSettings()
         return
     end
 
-    local path = NonStopBaler.getSettingsPath()
+    local path, isOldFile = NonStopBaler.getSettingsReadPath()
     if path == nil then
         return
     end
-    
+
     if not fileExists(path) then
         NonStopBaler.saveSettings()
         return
@@ -437,6 +464,10 @@ function NonStopBaler.loadSettings()
 
     xmlFile:delete()
 
+    if isOldFile then
+        log("settings read from the old file %s; the next save writes %s",
+            NonStopBaler.OLD_FILE_NAME, NonStopBaler.FILE_NAME)
+    end
     debugLog("Settings loaded from %s (%d per-baler override(s))", path, count)
 end
 
@@ -1151,6 +1182,9 @@ end
 -- The conditions mirror the base game's own (Baler.updateActionEvents, :2799): unloading
 -- must be closed, unloading must be allowed, and the machine must have somewhere to put a
 -- bale. We add the settings gate and the platform check.
+--
+-- The second result is the text KEY of the reason (translations/), not the text: this runs
+-- every frame, and only the key press needs the words.
 function NonStopBaler.canUnloadPartialNow(vehicle)
     local spec = vehicle.spec_baler
     if spec == nil then
@@ -1162,7 +1196,7 @@ function NonStopBaler.canUnloadPartialNow(vehicle)
     end
 
     if not NonStopBaler.settings.earlyUnload then
-        return false, "Unloading part-formed bales is switched off in the mod settings"
+        return false, "NSF_refusedSetting"
     end
 
     if not (spec.hasUnloadingAnimation or spec.allowsBaleUnloading) then
@@ -1170,19 +1204,19 @@ function NonStopBaler.canUnloadPartialNow(vehicle)
     end
 
     if spec.unloadingState ~= Baler.UNLOADING_CLOSED then
-        return false, "The baler is already unloading"
+        return false, "NSF_refusedUnloading"
     end
 
     -- A finished bale takes priority and the baler's own unload key handles it. Ours is
     -- only ever about the part-formed contents of the chamber.
     if #spec.bales > 0 then
-        return false, "There is a finished bale to unload first"
+        return false, "NSF_refusedFinishedBale"
     end
 
     -- A bale on the platform is on its way to the wrapper. Ejecting into that is how two
     -- bales end up occupying the same place.
     if spec.platformReadyToDrop == true or spec.platformDropInProgress == true then
-        return false, "Finish dropping the bale on the platform first"
+        return false, "NSF_refusedPlatform"
     end
 
     if vehicle.isUnloadingAllowed ~= nil and not vehicle:isUnloadingAllowed() then
@@ -1245,11 +1279,11 @@ function NonStopBaler.canOverloadNow(vehicle)
     end
 
     if spec.buffer.unloadingStarted then
-        return false, "Already overloading"
+        return false, nil
     end
 
     if vehicle.getIsTurnedOn ~= nil and not vehicle:getIsTurnedOn() then
-        return false, "Turn the machine on first"
+        return false, nil
     end
 
     local level = vehicle:getFillUnitFillLevel(spec.buffer.fillUnitIndex) or 0
@@ -1312,7 +1346,7 @@ function NonStopBaler.actionUnloadPartialBale(vehicle)
     local ok, reason = NonStopBaler.canUnloadPartialNow(vehicle)
     if not ok then
         if reason ~= nil then
-            NonStopBaler.notify(vehicle, reason)
+            NonStopBaler.notify(vehicle, g_i18n:getText(reason))
         end
         return
     end
@@ -1358,7 +1392,7 @@ function NonStopBaler.balerUpdateActionEvents(vehicle)
 
     if usable then
         g_inputBinding:setActionEventText(actionEventId,
-            canOverload and "Overload the buffer now" or "Unload part-formed bale")
+            g_i18n:getText(canOverload and "NSF_overloadNow" or "NSF_unloadPartial"))
     end
 
     g_inputBinding:setActionEventActive(actionEventId, usable)
@@ -1427,8 +1461,8 @@ function NonStopBaler.balerOnRegisterActionEvents(vehicle, isActiveForInput, isA
             -- state instead, so "Bale wrapping: off" sat in a list of commands and read as
             -- an offer to switch wrapping off when it was already off.
             g_inputBinding:setActionEventText(actionEventId,
-                spec.nonStopBalerWrappingEnabled and "Turn off bale wrapping"
-                                                  or "Turn on bale wrapping")
+                g_i18n:getText(spec.nonStopBalerWrappingEnabled and "NSF_wrappingTurnOff"
+                                                                 or "NSF_wrappingTurnOn"))
         end
     end
 
@@ -1447,7 +1481,7 @@ function NonStopBaler.balerOnRegisterActionEvents(vehicle, isActiveForInput, isA
 
         if ok and actionEventId ~= nil then
             g_inputBinding:setActionEventTextPriority(actionEventId, GS_PRIO_NORMAL)
-            g_inputBinding:setActionEventText(actionEventId, "Unload part-formed bale")
+            g_inputBinding:setActionEventText(actionEventId, g_i18n:getText("NSF_unloadPartial"))
             g_inputBinding:setActionEventActive(actionEventId, false)
         else
             log("WARNING: could not register the part-bale unload action; another mod may " ..
@@ -2310,3 +2344,44 @@ if Baler ~= nil then
 else
     log("ERROR: Baler specialization not found, mod inactive.")
 end
+
+-- =============================================================================
+-- An older copy of this mod, switched on as well
+-- =============================================================================
+
+--- Says so once, in the log and on screen. It changes nothing by itself.
+function NonStopBaler.warnAboutOldCopy()
+    for _, modName in ipairs(NonStopBaler.OLD_MOD_NAMES) do
+        if modName ~= NonStopBaler.MOD_NAME and g_modIsLoaded ~= nil and g_modIsLoaded[modName] == true then
+            log("ERROR: an older copy of this mod is switched on too: %s.zip. Both change the same machines. " ..
+                "Quit without saving, delete %s.zip and load the save again.", modName, modName)
+
+            if g_dedicatedServer == nil and InfoDialog ~= nil and InfoDialog.show ~= nil then
+                InfoDialog.show(string.format(g_i18n:getText("NSF_oldCopy"), modName, modName))
+            end
+            return
+        end
+    end
+end
+
+-- Waits for the game to start, because the game fills g_modIsLoaded one mod at a time while
+-- loading. It also waits for a closed menu, so the message does not land on top of one. A
+-- dedicated server has nobody to close a menu, so it does not wait for that.
+local oldCopyCheck = { done = false }
+
+function oldCopyCheck:update(dt)
+    if self.done or g_currentMission == nil or not g_currentMission.isMissionStarted then
+        return
+    end
+    if g_dedicatedServer == nil and (g_gui == nil or g_gui:getIsGuiVisible()) then
+        return
+    end
+
+    self.done = true
+    local ok, err = pcall(NonStopBaler.warnAboutOldCopy)
+    if not ok then
+        log("WARNING: could not check for an older copy of this mod: %s", tostring(err))
+    end
+end
+
+addModEventListener(oldCopyCheck)

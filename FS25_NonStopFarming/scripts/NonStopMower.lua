@@ -217,8 +217,7 @@ function NonStopMower.updateActionEventText(vehicle)
     local actionEvent = spec.nonStopMowerActionEvents[InputAction.NSF_MOWER_FIELD_ONLY]
     if actionEvent ~= nil and actionEvent.actionEventId ~= nil then
         g_inputBinding:setActionEventText(actionEvent.actionEventId,
-            spec.nonStopFieldOnly and "Allow mowing outside fields"
-                                   or g_i18n:getText("action_limitToFields"))
+            g_i18n:getText(spec.nonStopFieldOnly and "NSF_mowOutside" or "action_limitToFields"))
     end
 end
 
@@ -278,7 +277,7 @@ function NonStopMower.actionToggleFieldOnly(vehicle)
         NonStopMower.setFieldOnly(mower, newState)
     end
 
-    local text = "Limit to fields: " .. (newState and "on" or "off")
+    local text = g_i18n:getText(newState and "NSF_fieldOnlyOn" or "NSF_fieldOnlyOff")
     if NonStopBaler ~= nil and NonStopBaler.notify ~= nil then
         NonStopBaler.notify(vehicle, text)
     end

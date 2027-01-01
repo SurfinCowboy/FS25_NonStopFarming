@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="104">
+<modDesc descVersion="117">
     <author>SCG Modding</author>
-    <version>1.11.2.0</version>
+    <version>1.11.3.0</version>
 
     <title>
         <en>Non-Stop Farming</en>
     </title>
 
     <description>
-        <en>Do you ever get irritated when baling because you have to stop and wait for the bale to unload before you can continue farming? How about when you're harvesting cotton and have to wait for the harvester to unload the bale before you can continue? Well, this mod fixes that and so much more! It also allows you to seed directly after harvest (turn that on in the settings), and mow a field of planted grass, clover, or alfalfa without also mowing the deco grass around the edge.
+        <en><![CDATA[Do you ever get irritated when baling because you have to stop and wait for the bale to unload before you can continue farming? How about when you're harvesting cotton and have to wait for the harvester to unload the bale before you can continue? Well, this mod fixes that and so much more! It also allows you to seed directly after harvest (turn that on in the settings), and mow a field of planted grass, clover, or alfalfa without also mowing the deco grass around the edge.
 
 WHAT IT DOES
 - Round balers without a pre-chamber get one, so the pickup keeps running while the finished bale comes out. Works on base-game and modded balers.
@@ -38,23 +38,46 @@ Baler-wrapper combos still pause the pickup while a finished bale waits for the 
 DO NOT USE WITH FS25_UnloadBalesEarly
 This mod does the same job, and the two together can stall the baler.
 
-Previously released as FS25_NonStopRoundBaler. Remove the old one first.</en>
+UPDATING FROM AN OLDER VERSION
+The file is now called FS25_SCG_NonStopFarming.zip. Delete the old FS25_NonStopFarming.zip (or FS25_NonStopRoundBaler.zip) from your mods folder, and tick Non-Stop Farming in the mod list BEFORE you load your save. Your settings are kept.]]></en>
+        <de><![CDATA[Ärgert es dich, dass du beim Pressen anhalten und warten musst, bis der Ballen abgeladen ist? Oder dass du bei der Baumwollernte warten musst, bis die Erntemaschine ihren Ballen abgelegt hat? Dieser Mod ändert das und kann noch viel mehr! Du kannst auch direkt nach der Ernte säen (in den Einstellungen einschalten) und ein Feld mit Gras, Klee oder Luzerne mähen, ohne das Deko-Gras am Rand mitzumähen.
+
+WAS DER MOD MACHT
+- Rundballenpressen ohne Vorkammer bekommen eine, damit die Pickup weiterläuft, während der fertige Ballen herauskommt. Funktioniert mit Ballenpressen aus dem Grundspiel und aus Mods.
+- Baumwollernter ohne Puffer (Case Module Express) bekommen ebenfalls einen.
+- Press-Wickel-Kombinationen bekommen eine Taste, um das Wickeln ein- und auszuschalten.
+- Jede Ballenpresse kann einen unfertigen Ballen abladen, wenn du das in den Einstellungen einschaltest.
+- Die Vorkammer hat eine eigene Anzeige im HUD. Am Modell der Maschine ändert sich nichts.
+- Mähwerke bekommen eine Taste, um nur das Feld zu mähen und das Wiesengras am Rand stehen zu lassen. Aus, bis du sie drückst. Die Wahl wird für jedes Mähwerk gespeichert, und alle Mähwerke am Traktor schalten gemeinsam um. Die Taste wird angezeigt, solange das Mähwerk ausgeklappt ist.
+- Eine Einstellung macht jede Sämaschine zur Direktsaatmaschine, sodass sie direkt in die Stoppeln sät. Echte Direktsaatmaschinen werden nicht verändert. Schaltest du die Einstellung aus, ist jede Sämaschine wieder normal.
+- Bananen aus Beans and Alpacas: Bei ausgeschaltetem saisonalem Wachstum bleiben reife Bananen bis zur Ernte reif, statt zu verwelken, wie Kaffee und Trauben. Standardmäßig an, in den Einstellungen abschaltbar.
+- Eine Einstellung lässt Mähdrescher bei Regen ernten, ohne die Hälfte des Ertrags zu verlieren. Maschinen, die ohnehin bei Regen ernten können, werden nicht verändert.
+- Eine Einstellung verkürzt die Zeit, bis ein Mähdrescher mit der Strohablage beginnt: Vom Spiel oder 0,5 bis 4,5 Sekunden. Ein Mähdrescher wird dadurch nie langsamer als mit seiner eigenen Zeit.
+
+TASTEN (im Steuerungsmenü änderbar)
+- Umschalt links + Z: Ballenwickeln ein- oder ausschalten
+- O: unfertigen Ballen abladen
+- Alt links + M: Mähwerk auf Felder begrenzen, an oder aus
+
+EINSTELLUNGEN
+ESC, Einstellungen, Allgemein, Abschnitt "Non-Stop Farming". Wenn du den Mod ModSettingsHub nutzt, findest du sie stattdessen in dessen ModHub-Reiter. Sie werden mit deinem Spielstand gespeichert. Im Mehrspielermodus gelten die Einstellungen des Hosts für alle, und jeder Spieler braucht den Mod.
+
+Press-Wickel-Kombinationen, unfertige Ballen, Direktsaat und Ernten bei Regen sind aus, bis du sie einschaltest.
+
+GUT ZU WISSEN
+Bei Press-Wickel-Kombinationen hält die Pickup weiterhin an, solange ein fertiger Ballen darauf wartet, dass der Wickler mit dem vorherigen fertig wird. Das ist so gewollt und kein Fehler. Am deutlichsten merkst du es bei Silage und bei einer Ballenpresse, die schneller oder breiter gemacht wurde. Fahre etwas langsamer oder schalte das Wickeln aus.
+
+NICHT ZUSAMMEN MIT FS25_UnloadBalesEarly VERWENDEN
+Dieser Mod macht dasselbe, und beide zusammen können die Ballenpresse blockieren.
+
+AKTUALISIERUNG VON EINER ÄLTEREN VERSION
+Die Datei heißt jetzt FS25_SCG_NonStopFarming.zip. Lösche die alte FS25_NonStopFarming.zip (oder FS25_NonStopRoundBaler.zip) aus deinem Mods-Ordner und hake Non-Stop Farming in der Modliste an, BEVOR du deinen Spielstand lädst. Deine Einstellungen bleiben erhalten.]]></de>
     </description>
 
     <iconFilename>icon_NonStopFarming.dds</iconFilename>
     <multiplayer supported="true"/>
 
-    <l10n>
-        <text name="input_NSB_TOGGLE_WRAPPING">
-            <en>Toggle bale wrapping</en>
-        </text>
-        <text name="input_NSB_UNLOAD_PARTIAL">
-            <en>Unload part-formed bale</en>
-        </text>
-        <text name="input_NSF_MOWER_FIELD_ONLY">
-            <en>Limit to fields on/off (mower)</en>
-        </text>
-    </l10n>
+    <l10n filenamePrefix="translations/translation"/>
 
     <actions>
         <action name="NSB_TOGGLE_WRAPPING" category="VEHICLE"/>

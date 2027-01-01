@@ -2,7 +2,7 @@
 
 By SCG Modding.
 
-## [⬇ Download here (FS25_NonStopFarming.zip)](https://github.com/SurfinCowboy/FS25_NonStopFarming/releases/latest/download/FS25_NonStopFarming.zip)
+## [⬇ Download here (FS25_SCG_NonStopFarming.zip)](https://github.com/SurfinCowboy/FS25_NonStopFarming/releases/latest/download/FS25_SCG_NonStopFarming.zip)
 
 **Use only that link.** The green "Code" button and the "Source code" files on the release page do not work as a mod.
 
@@ -35,12 +35,14 @@ You can change them in the game's controls menu.
 ## How to install
 
 1. Back up your savegame.
-2. Download `FS25_NonStopFarming.zip` with the link at the top.
+2. Download `FS25_SCG_NonStopFarming.zip` with the link at the top.
 3. Put the zip in your mods folder. Do not unzip it. The folder is normally `Documents\My Games\FarmingSimulator2025\mods`.
-4. If you have the older `FS25_NonStopRoundBaler.zip`, delete it.
-5. Start the game and tick Non-Stop Farming in the mod list of your savegame.
+4. If you have the older `FS25_NonStopFarming.zip` or `FS25_NonStopRoundBaler.zip`, delete it. Old and new must not be switched on together.
+5. Start the game and tick Non-Stop Farming in the mod list **before** you load your savegame.
 
 **To update:** replace the old zip with the new one, with the game closed.
+
+**Coming from a test version called `FS25_NonStopFarming.zip`:** the file has a new name, so the game sees it as a new mod and doesn't tick it by itself. Tick it before you load your save. Your settings are kept.
 
 ## Settings
 
@@ -61,13 +63,16 @@ Press ESC, then Settings, General, and look for the section "Non-Stop Farming". 
 
 - Every player and the server need **the exact same zip**. Download it from the same release.
 - Only the host or an admin can change the settings. Everyone gets them when they join.
-- The baling and cotton parts were tested with two players in an earlier version. The current version has run on a dedicated server with one player, and not yet with several players at once.
+- It has run on a dedicated server, with up to four players on at once. The settings, the mower key and non-stop round baling have been used on that server.
 
 ## Good to know
 
 - **Do not use it with FS25_UnloadBalesEarly.** This mod does the same job, and the two together can stall the baler.
 - Baler-wrapper combos still pause the pickup while a finished bale waits for the wrapper to finish the one before it. That is how it is meant to work. It shows most with silage, and with a baler that has been made faster or wider. Slow down a little, or turn wrapping off.
 - Direct seeding missed a few patches in our first test. We are still checking whether that is the mod or the game.
+- Limiting a mower to fields has not been checked with a helper driving.
+- A Göweil stationary baler once wrapped its first two bales with wrapping switched off. We have not seen it since.
+- The German texts have not been checked by a German speaker yet.
 - Limiting a mower to fields doesn't protect planted grass that grows off a field. The game counts that as field grass.
 - Removing the mod from a savegame can leave a warning in the log about a tank that no longer exists. Empty the balers first to avoid it.
 

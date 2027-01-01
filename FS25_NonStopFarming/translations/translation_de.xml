@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="input_NSB_TOGGLE_WRAPPING" text="Ballenwickeln an-/ausschalten"/>
+        <text name="input_NSB_UNLOAD_PARTIAL" text="Unfertigen Ballen abladen"/>
+        <text name="input_NSF_MOWER_FIELD_ONLY" text="Auf Felder begrenzen an/aus (Mähwerk)"/>
+        <text name="NSF_wrappingTurnOn" text="Ballenwickeln einschalten"/>
+        <text name="NSF_wrappingTurnOff" text="Ballenwickeln ausschalten"/>
+        <text name="NSF_unloadPartial" text="Unfertigen Ballen abladen"/>
+        <text name="NSF_overloadNow" text="Vorkammer jetzt entleeren"/>
+        <text name="NSF_mowOutside" text="Mähen außerhalb von Feldern erlauben"/>
+        <text name="NSF_fieldOnlyOn" text="Auf Felder begrenzen: an"/>
+        <text name="NSF_fieldOnlyOff" text="Auf Felder begrenzen: aus"/>
+        <text name="NSF_refusedSetting" text="Das Abladen unfertiger Ballen ist in den Mod-Einstellungen ausgeschaltet"/>
+        <text name="NSF_refusedUnloading" text="Die Ballenpresse entlädt bereits"/>
+        <text name="NSF_refusedFinishedBale" text="Zuerst muss ein fertiger Ballen abgeladen werden"/>
+        <text name="NSF_refusedPlatform" text="Lade zuerst den Ballen auf der Ablage ab"/>
+        <text name="NSF_setHeader" text="Non-Stop Farming"/>
+        <text name="NSF_setWrapper" text="Auch Press-Wickel-Kombinationen"/>
+        <text name="NSF_setWrapperTip" text="Auch Press-Wickel-Kombinationen bekommen eine Vorkammer. Die Pickup hält weiterhin an, solange ein fertiger Ballen auf den Wickler wartet."/>
+        <text name="NSF_setFillMain" text="Presskammer direkt befüllen, wenn frei"/>
+        <text name="NSF_setFillMainTip" text="Sobald die Vorkammer leer ist, geht das Erntegut direkt in die Presskammer. Läuft gleichmäßiger, ist aber etwas weniger realistisch."/>
+        <text name="NSF_setEarly" text="Unfertige Ballen abladen"/>
+        <text name="NSF_setEarlyTip" text="Jede Ballenpresse kann einen Ballen abladen, bevor er voll ist, nicht nur die wenigen, die es von Haus aus können. Wartet ein fertiger Ballen, hat dieser Vorrang. Die Übergabe an den Wickler bleibt unverändert."/>
+        <text name="NSF_setDirectSeed" text="Direktsaat mit allen Sämaschinen"/>
+        <text name="NSF_setDirectSeedTip" text="Jede Sämaschine sät direkt in die Stoppeln, wie eine Direktsaatmaschine. Echte Direktsaatmaschinen werden nicht verändert. Aus setzt jede Sämaschine auf normal zurück."/>
+        <text name="NSF_setBanana" text="Bananen bleiben reif (ohne Saisons)"/>
+        <text name="NSF_setBananaTip" text="Bei ausgeschaltetem saisonalem Wachstum bleiben reife Bananen bis zur Ernte reif, statt zu verwelken, wie Kaffee und Trauben. Benötigt den DLC Beans and Alpacas. Bei eingeschaltetem saisonalem Wachstum ohne Wirkung."/>
+        <text name="NSF_setRain" text="Ernten bei Regen"/>
+        <text name="NSF_setRainTip" text="Mähdrescher ernten bei Regen, ohne die Hälfte des Ertrags zu verlieren, und die Regenwarnung entfällt. Maschinen, die ohnehin bei Regen ernten können, werden nicht verändert. Aus setzt jeden Mähdrescher auf normal zurück."/>
+        <text name="NSF_setStraw" text="Verzögerung der Strohablage"/>
+        <text name="NSF_setStrawTip" text="Wie schnell der Mähdrescher nach dem Schneiden mit der Strohablage beginnt. Vom Spiel behält die eigene Zeit jedes Mähdreschers bei (3 bis 5 s im Grundspiel). Die anderen Werte machen es nur schneller, nie langsamer. Eine Änderung wirkt erst, wenn der Mähdrescher das Stroh abgelegt hat, das er noch in sich hat."/>
+        <text name="NSF_strawOwn" text="Vom Spiel"/>
+        <text name="NSF_setDebug" text="Debug"/>
+        <text name="NSF_setDebugTip" text="Schreibt normale Abläufe zur Fehlersuche ins Log. Warnungen und Fehler erscheinen immer."/>
+        <text name="NSF_oldCopy" text="Non-Stop Farming ist zweimal eingeschaltet: %s.zip ist die alte Datei.&#10;&#10;Beende das Spiel ohne zu speichern, lösche %s.zip aus deinem Mods-Ordner und lade diesen Spielstand dann neu."/>
+    </texts>
+</l10n>

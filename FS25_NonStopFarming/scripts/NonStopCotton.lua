@@ -24,7 +24,7 @@ NonStopCotton.OVERLOAD_RATE_LPS = 2800
 
 -- Routine per-vehicle/per-tick activity. Silent unless debugLogging is on. Shares
 -- NonStopBaler's setting rather than adding a second one -- both scripts ship in the same
--- FS25_NonStopFarming package/settings page, and NonStopBaler.lua always loads first
+-- Non-Stop Farming package/settings page, and NonStopBaler.lua always loads first
 -- (already a hard dependency here via NonStopBaler.buildBufferFillUnit below), so
 -- NonStopBaler.settings is guaranteed to exist with its default (false) by the time this
 -- runs even before any settings file has loaded.

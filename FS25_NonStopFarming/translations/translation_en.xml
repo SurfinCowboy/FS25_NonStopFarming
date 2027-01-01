@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="input_NSB_TOGGLE_WRAPPING" text="Toggle bale wrapping"/>
+        <text name="input_NSB_UNLOAD_PARTIAL" text="Unload part-formed bale"/>
+        <text name="input_NSF_MOWER_FIELD_ONLY" text="Limit to fields on/off (mower)"/>
+        <text name="NSF_wrappingTurnOn" text="Turn on bale wrapping"/>
+        <text name="NSF_wrappingTurnOff" text="Turn off bale wrapping"/>
+        <text name="NSF_unloadPartial" text="Unload part-formed bale"/>
+        <text name="NSF_overloadNow" text="Overload the buffer now"/>
+        <text name="NSF_mowOutside" text="Allow mowing outside fields"/>
+        <text name="NSF_fieldOnlyOn" text="Limit to fields: on"/>
+        <text name="NSF_fieldOnlyOff" text="Limit to fields: off"/>
+        <text name="NSF_refusedSetting" text="Unloading part-formed bales is switched off in the mod settings"/>
+        <text name="NSF_refusedUnloading" text="The baler is already unloading"/>
+        <text name="NSF_refusedFinishedBale" text="There is a finished bale to unload first"/>
+        <text name="NSF_refusedPlatform" text="Finish dropping the bale on the platform first"/>
+        <text name="NSF_setHeader" text="Non-Stop Farming"/>
+        <text name="NSF_setWrapper" text="Include baler-wrapper combos"/>
+        <text name="NSF_setWrapperTip" text="Fit a pre-chamber to wrapper combos too. The pickup still pauses while a finished bale waits for the wrapper."/>
+        <text name="NSF_setFillMain" text="Feed chamber directly when clear"/>
+        <text name="NSF_setFillMainTip" text="Once the pre-chamber has emptied, send crop straight to the bale chamber. Smoother, slightly less realistic."/>
+        <text name="NSF_setEarly" text="Unload part-formed bales"/>
+        <text name="NSF_setEarlyTip" text="Let any baler eject a bale before it is full, not just the few whose XML allows it. Stands down automatically whenever a finished bale is waiting, so wrapper handoffs are untouched."/>
+        <text name="NSF_setDirectSeed" text="Direct seeding on all seeders"/>
+        <text name="NSF_setDirectSeedTip" text="Every seeder sows straight into stubble, like a direct seeder. Seeders that are already direct seeders are not changed. Off puts every seeder back to normal."/>
+        <text name="NSF_setBanana" text="Bananas stay ripe (seasons off)"/>
+        <text name="NSF_setBananaTip" text="With seasonal growth off, ripe bananas wait to be picked instead of withering, like coffee and grapes. Needs the Beans and Alpacas DLC. No effect with seasonal growth on."/>
+        <text name="NSF_setRain" text="Harvest in rain"/>
+        <text name="NSF_setRainTip" text="Combines harvest in rain without losing half the yield, and the rain warning goes away. Machines already built to harvest in rain are not changed. Off puts every combine back to normal."/>
+        <text name="NSF_setStraw" text="Straw drop delay"/>
+        <text name="NSF_setStrawTip" text="How soon after cutting the combine starts dropping straw. Game's own keeps each combine's own time (3 to 5 s on base-game combines); the other choices only make it faster, never slower. A change waits until the combine has dropped the straw it is carrying."/>
+        <text name="NSF_strawOwn" text="Game's own"/>
+        <text name="NSF_setDebug" text="Debug"/>
+        <text name="NSF_setDebugTip" text="Log routine activity for troubleshooting. Warnings and errors always appear regardless."/>
+        <text name="NSF_oldCopy" text="Non-Stop Farming is switched on twice: %s.zip is its old file.&#10;&#10;Quit without saving, delete %s.zip from your mods folder, then load this save again."/>
+    </texts>
+</l10n>
