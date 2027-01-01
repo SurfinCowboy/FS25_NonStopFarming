@@ -6,11 +6,11 @@ Newest first. No version has been released on this page yet.
 - The file is now called `FS25_SCG_NonStopFarming.zip`. Delete the old `FS25_NonStopFarming.zip`, and tick Non-Stop Farming in the mod list before you load your save. Your settings are kept.
 - New: a message if an older copy of the mod is switched on at the same time.
 - German texts added.
+- Author is now Surfin Cowboy Modding.
 
 ## 1.11.2.0 (2026-12-22)
 - The mower key has clearer words in the F1 menu: "Limit to fields", the same as the game's plow, or "Allow mowing outside fields".
 - The description explains where the settings are, and why wrapper combos pause.
-- Author is now SCG Modding.
 
 ## 1.11.1.0 (2026-12-16)
 - New: Straw drop delay. Combines can start dropping straw sooner, never later than their own time.

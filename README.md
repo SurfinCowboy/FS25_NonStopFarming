@@ -1,6 +1,6 @@
 # Non-Stop Farming for Farming Simulator 25
 
-By SCG Modding.
+By Surfin Cowboy Modding.
 
 ## [⬇ Download here (FS25_SCG_NonStopFarming.zip)](https://github.com/SurfinCowboy/FS25_NonStopFarming/releases/latest/download/FS25_SCG_NonStopFarming.zip)
 
