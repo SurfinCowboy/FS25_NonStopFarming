@@ -1,8 +1,9 @@
 # Changelog
 
-Newest first. No version has been released on this page yet.
+Newest first.
 
-## 1.11.3.0 (2026-12-31)
+## 1.11.3.0 (2027-01-01)
+- First release on this page.
 - The file is now called `FS25_SCG_NonStopFarming.zip`. Delete the old `FS25_NonStopFarming.zip`, and tick Non-Stop Farming in the mod list before you load your save. Your settings are kept.
 - New: a message if an older copy of the mod is switched on at the same time.
 - German texts added.

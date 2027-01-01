@@ -6,8 +6,6 @@ By Surfin Cowboy Modding.
 
 **Use only that link.** The green "Code" button and the "Source code" files on the release page do not work as a mod.
 
-The link starts working with the first public release. Until then the mod is in testing.
-
 ## What it does
 
 Keeps your machines working where the game would make you stop. It works on base game and mod machines alike.
